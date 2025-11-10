@@ -1,0 +1,85 @@
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+.title-section {
+
+  &.inverted {
+    h2 {
+      font-family: $font-wide;
+      line-height: 120%;
+      font-size: rem(32);
+      font-weight: 300;
+      color: $white;
+      text-wrap: balance;
+
+      span {
+        font-family: $font-secondary;
+        font-size: rem(77);
+        line-height: 50%;
+        color: $accent-03 !important;
+        margin-left: rem(45);
+      }
+    }
+  }
+
+  &.bg-dark {
+    .caption {
+      color: $white;
+    }
+
+    h2 {
+      span {
+        color: $white;
+      }
+    }
+  }
+
+  .caption {
+    display: block;
+    font-size: rem(15);
+    font-family: $font-wide;
+    font-weight: 200;
+    margin-bottom: rem(24);
+    letter-spacing: rem(3.77);
+    text-transform: uppercase;
+    color: $accent-01;
+  }
+
+  h2 {
+    font-family: $font-secondary;
+    font-size: rem(77);
+    line-height: 50%;
+    color: $accent-03;
+
+    span {
+      display: block;
+      font-family: $font-wide;
+      line-height: 120%;
+      font-size: rem(32);
+      margin-left: rem(77);
+      font-weight: 300;
+      color: $accent-01;
+    }
+  }
+
+  @include responsive('tablet') {
+    h2 {
+      font-size: rem(60);
+
+      span {
+        margin-left: 0;
+      }
+    }
+  }
+
+  @include responsive('mobile') {
+    h2 {
+      font-size: rem(40);
+
+      span {
+        font-size: rem(20);
+      }
+    }
+  }
+}

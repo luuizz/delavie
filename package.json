@@ -1,0 +1,26 @@
+{
+  "name": "de-la-vie",
+  "version": "1.0.0",
+  "description": "Um projeto criado para o De La Vie",
+  "main": "index.php",
+  "author": "Agencia Affinity",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "deploy": "sh ./deploy.sh"
+  },
+  "dependencies": {
+    "@babel/core": "^7.21.8",
+    "@babel/preset-env": "^7.21.5",
+    "@fortawesome/fontawesome-free": "^7.0.1",
+    "browser-sync": "^2.29.1",
+    "dotenv": "^17.2.1",
+    "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-babel": "^8.0.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-sass": "^5.1.0",
+    "gulp-uglify": "^3.0.2",
+    "sass": "^1.62.1"
+  }
+}

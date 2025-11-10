@@ -1,0 +1,209 @@
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.s-localizacao {
+  padding-top: rem(77);
+  position: relative;
+  background: $accent-05;
+
+  .mapa {
+    border-top: rem(10) solid $accent-07 !important;
+    position: relative;
+    z-index: 12;
+  }
+
+  .container {
+    @include flex-end-justify;
+    justify-content: space-around;
+    position: relative;
+    z-index: 20;
+
+    .left-info {
+      width: 100%;
+      max-width: rem(615);
+
+      .title-section {
+        margin-bottom: rem(72);
+
+        .caption {
+          margin-bottom: rem(24);
+          font-size: rem(15);
+          font-family: $font-wide;
+          font-weight: 200;
+        }
+
+        h2 {
+          font-family: $font-secondary;
+          font-size: rem(77);
+          line-height: 50%;
+          font-weight: 400;
+          color: $accent-03;
+
+          span {
+            font-size: rem(32);
+            font-weight: 300;
+            font-family: $font-wide;
+            color: $accent-01;
+            font-style: normal;
+            margin-left: rem(77);
+            line-height: 120%;
+          }
+        }
+      }
+
+      .custom-list {
+        background: $accent-02;
+        width: 100%;
+        max-width: rem(416);
+        padding: rem(24) rem(32);
+        display: grid;
+        grid-template-columns: 1fr;
+        column-gap: rem(30);
+        margin-inline: auto;
+        position: relative;
+        z-index: 13;
+        margin-bottom: rem(-100);
+
+        li {
+          @include flex-center;
+
+          span {
+            display: block;
+            color: $white;
+            font-size: rem(19);
+            font-family: $font-condensed;
+            font-weight: 400;
+          }
+
+          .dots {
+            flex: 1;
+            border-bottom: 2px dotted $white;
+            margin: 0 rem(8);
+            height: 0 rem(8);
+          }
+        }
+      }
+    }
+
+    .right-infos {
+      width: 100%;
+      max-width: rem(581);
+      position: relative;
+
+      p {
+        font-size: rem(19);
+        font-weight: 300;
+        color: $accent-01;
+        margin-bottom: rem(48);
+        margin-left: rem(32);
+        width: rem(521);
+      }
+
+      .info {
+        background: $accent-01;
+        @include flex-start;
+        gap: rem(8);
+        padding: rem(24) rem(30) rem(48);
+        margin-bottom: rem(-10);
+
+        h3 {
+          font-size: rem(19);
+          font-weight: 300;
+          color: $white;
+
+          span {
+            display: block;
+            font-family: $font-wide;
+            font-weight: 500;
+            color: $accent-03;
+          }
+
+          strong {
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+
+  @include responsive('tablet') {
+    padding-top: rem(90);
+
+    .container {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: rem(32);
+
+      .left-info {
+        max-width: 85%;
+        margin-left: 0;
+
+        .title-section {
+          margin-bottom: rem(20);
+        }
+
+        .custom-list {
+          max-width: 100%;
+          margin-bottom: 0;
+        }
+      }
+
+      .right-infos {
+        max-width: 100%;
+
+        p {
+          text-align: center;
+          width: 100%;
+          margin-left: 0;
+          font-size: rem(16);
+        }
+
+        .info {
+          width: 100%;
+          max-width: 70%;
+          justify-content: center;
+          margin-inline: auto;
+        }
+      }
+    }
+  }
+
+  @include responsive('mobile') {
+    padding-top: rem(56);
+
+    .container {
+      .left-info {
+        max-width: 100%;
+
+        .title-section {
+          text-align: center;
+
+          h2 {
+            font-size: rem(40);
+
+            span {
+              font-size: rem(20);
+              margin-left: 0;
+            }
+          }
+        }
+
+      }
+
+      .right-infos {
+        max-width: 100%;
+
+        p {
+          margin-bottom: rem(24);
+        }
+
+        .info {
+          max-width: 100%;
+          padding-bottom: rem(24);
+        }
+      }
+    }
+  }
+}

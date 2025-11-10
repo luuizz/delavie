@@ -1,0 +1,108 @@
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
+$focus-color: #4e6b65;
+
+form {
+  .input-group {
+    &:not(:last-child) {
+      margin-bottom: rem(28);
+    }
+
+    input {
+      width: 100%;
+      padding: rem(16) rem(12);
+      font-size: rem(14);
+      font-weight: 400;
+      color: $white;
+      border-radius: 0;
+      border: 1px solid #4e6b65;
+      background: $accent-01;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+      &:focus {
+        border-color: $focus-color;
+        outline: 0;
+        box-shadow: 0 0 0 0.25rem rgba($focus-color, 0.25);
+      }
+
+      &::placeholder {
+        color: $accent-12;
+      }
+    }
+  }
+
+  .button-group {
+    margin-top: rem(25);
+
+    button {
+      background-color: $accent-03;
+      color: $white;
+      width: 100%;
+      padding: rem(18) rem(24);
+      text-transform: lowercase;
+      font-weight: 700;
+      font-size: rem(24);
+      letter-spacing: rem(.46);
+      @include transition;
+      font-style: italic;
+
+      &:hover {
+        background-color: $accent-01;
+      }
+    }
+  }
+}
+
+.form-footer {
+  .form-group {
+    flex: 1;
+
+    &:not(:last-child) {
+      margin-bottom: rem(6);
+    }
+
+    input, textarea {
+      font-weight: 400;
+      width: 100%;
+      padding: rem(8) rem(10);
+      border: 1px solid #1b4039;
+      font-size: rem(14);
+      background: #021e19;
+      color: $white;
+      @include transition;
+
+      &:focus {
+        border-color: $focus-color;
+        outline: 0;
+        box-shadow: 0 0 0 0.25rem rgba($focus-color, 0.25);
+      }
+
+      &::placeholder {
+        color: $accent-02;
+        font-style: italic;
+        font-weight: 300;
+      }
+    }
+  }
+
+  .form-button {
+    @include flex-end;
+    justify-content: flex-end;
+
+    button {
+      padding: rem(10) rem(40);
+      background: $accent-03;
+      font-size: rem(14);
+      font-weight: 700;
+      color: $accent-01;
+      @include transition;
+      border-radius: rem(4);
+
+      &:hover {
+        background: $white;
+      }
+    }
+  }
+}

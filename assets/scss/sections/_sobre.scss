@@ -1,0 +1,115 @@
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.s-sobre {
+  padding: rem(62) 0 rem(164);
+  position: relative;
+  overflow: hidden;
+
+  .divider {
+    width: 100%;
+    height: rem(490);
+    background: $accent-04;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+
+    h2 {
+      font-size: rem(77);
+      font-family: $font-secondary;
+      color: $accent-03;
+      text-transform: lowercase;
+    }
+
+    .video-container {
+      position: relative;
+      margin-bottom: rem(45);
+
+      img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      .btn-video {
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 20;
+        background-color: $accent-01;
+        @include flex-total-center;
+
+        svg {
+          fill: $accent-03;
+          font-size: 1.25rem;
+        }
+      }
+    }
+
+    p {
+      font-size: rem(19);
+      font-weight: 300;
+      color: $accent-09;
+      width: rem(1072);
+      margin-inline: auto;
+      letter-spacing: rem(0.38);
+    }
+  }
+
+  @include responsive('tablet') {
+    padding-block: rem(64);
+    .curve {
+      height: rem(560);
+    }
+    .container {
+      flex-direction: column;
+      gap: rem(32);
+
+      h2 {
+        margin-bottom: rem(16);
+        font-size: clamp(rem(48), 4vw, rem(56));
+      }
+
+      .video-container {
+        margin-bottom: rem(32);
+      }
+
+      p {
+        width: auto;
+        text-wrap: balance;
+        font-size: clamp(rem(16), 2vw, rem(18));
+      }
+    }
+  }
+
+  @include responsive('mobile') {
+    .divider {
+      height: rem(200);
+    }
+    .container {
+      .video-container {
+        .btn-video {
+          width: rem(40);
+          height: rem(40);
+
+          svg {
+            height: rem(16);
+            width: rem(16);
+          }
+        }
+      }
+    }
+  }
+}

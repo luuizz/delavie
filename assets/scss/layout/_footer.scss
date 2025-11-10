@@ -1,0 +1,295 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+$focus-color: $accent-01;
+
+footer {
+  padding: rem(114) 0 rem(187);
+  background-color: $accent-01;
+  border-top: rem(10) solid $accent-07;
+
+  .container {
+    @include flex-start-justify;
+
+    .left-area {
+      width: 100%;
+      max-width: rem(797);
+
+      .top {
+        margin-bottom: rem(55);
+        @include flex-start-justify;
+
+        .left-side {
+          width: 100%;
+          max-width: rem(190);
+
+          .logo {
+            margin-bottom: rem(22);
+          }
+
+          ul {
+            @include flex-center;
+            gap: rem(10);
+
+            li {
+              a {
+                @include transition;
+
+                &:hover {
+                  filter: brightness(100);
+                }
+              }
+            }
+          }
+        }
+
+        .right-side {
+          width: 100%;
+          max-width: rem(430);
+
+          .logo-comercial {
+            width: 100%;
+            max-width: rem(245);
+            text-align: center;
+            margin-inline: auto;
+            margin-bottom: rem(115);
+
+            h6 {
+              font-size: rem(10);
+              color: $white;
+              margin-bottom: rem(8);
+            }
+          }
+
+          .contatos {
+            li {
+              &:not(:last-child) {
+                margin-bottom: rem(10);
+              }
+
+              .link-contact {
+                @include flex-center;
+                gap: rem(8);
+
+                &:hover {
+                  span {
+                    color: $accent-03;
+                  }
+                }
+
+                i {
+                  color: $accent-07;
+                  font-size: rem(20);
+                }
+
+                span {
+                  font-family: $font-xwide;
+                  color: $accent-05;
+                  font-size: rem(25);
+                }
+              }
+
+              .whatsapp {
+                i {
+                  font-size: rem(30);
+
+                }
+
+                span {
+                  font-size: rem(30);
+                }
+              }
+            }
+          }
+
+
+        }
+      }
+
+      .legal {
+        margin-top: rem(52);
+
+        p {
+          font-size: rem(9);
+          color: $white;
+        }
+      }
+
+    }
+
+    .right-area {
+      width: 100%;
+      max-width: rem(429);
+
+      h5 {
+        font-family: $font-wide;
+        font-weight: 300;
+        margin-bottom: rem(17);
+        font-size: rem(18);
+        color: $accent-05;
+        width: rem(337);
+      }
+
+      h6 {
+        font-family: $font-wide;
+        margin-bottom: rem(26);
+        text-transform: uppercase;
+        letter-spacing: rem(1.7);
+        font-weight: 500;
+        color: $accent-03;
+        font-size: rem(17);
+      }
+    }
+  }
+
+  @include responsive('tablet') {
+    @include paddingResponsive;
+    .container {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: rem(32);
+
+      .left-area {
+        max-width: 95%;
+        flex-direction: column;
+
+        .infos {
+          .top {
+            margin-bottom: rem(20);
+
+            .logo-area {
+              li {
+                &:first-child {
+                  max-width: rem(250);
+                }
+              }
+            }
+
+            .contact-area {
+              .logos {
+                margin-bottom: rem(24);
+              }
+            }
+          }
+
+          .contatos {
+            justify-content: center;
+          }
+
+          .legal {
+            margin-top: rem(12);
+
+            p {
+              text-align: center;
+            }
+          }
+        }
+      }
+
+      .right-area {
+        max-width: 95%;
+
+        h5, h6 {
+          text-align: center;
+          width: auto;
+        }
+      }
+    }
+  }
+
+  @include responsive('tablet-small') {
+    .container {
+      .left-area {
+        .top {
+          gap: rem(48);
+
+          .right-side {
+            .contatos {
+              li {
+                .link-contact {
+                  span {
+                    font-size: rem(16);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @include responsive('mobile') {
+    .container {
+      .left-area {
+        max-width: 100%;
+
+        .legal {
+          margin-top: rem(0);
+
+          p {
+            text-align: center;
+          }
+        }
+
+        .top {
+          gap: rem(24);
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: rem(24);
+
+          .left-side {
+            max-width: 100%;
+
+            img {
+              max-width: 50%;
+              margin-inline: auto;
+            }
+
+            ul {
+              justify-content: center;
+
+              li {
+                a {
+                  img {
+                    max-width: 100%;
+                  }
+                }
+              }
+            }
+          }
+
+          .right-side {
+            max-width: 100%;
+
+            .logo-comercial {
+              margin-bottom: rem(32);
+            }
+
+            .contatos {
+              li {
+                .link-contact {
+                  justify-content: center;
+                }
+              }
+            }
+          }
+        }
+
+      }
+
+      .right-area {
+        max-width: 100%;
+
+        form {
+          button {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

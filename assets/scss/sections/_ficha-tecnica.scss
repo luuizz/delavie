@@ -1,0 +1,136 @@
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.s-ficha {
+  background: $accent-06;
+  padding: rem(127) 0;
+
+  .container {
+    @include flex-total-center;
+    flex-direction: column;
+
+    .title-section {
+      margin-bottom: rem(70);
+    }
+
+    .all-ficha-tecnica {
+      width: 100%;
+      max-width: rem(1072);
+      border-bottom: rem(2) solid $accent-11;
+      margin-bottom: rem(27);
+      transition: all 0.5s ease;
+      max-height: rem(210);
+      overflow: hidden;
+
+      &.expanded {
+        max-height: 100%;
+      }
+
+      .item-ficha {
+        background: $accent-10;
+
+        &:nth-child(odd) {
+          background: $accent-11;
+        }
+
+        padding: rem(12) rem(124);
+        @include flex-total-center;
+        gap: rem(32);
+
+        h4 {
+          text-align: left;
+          width: 40%;
+          font-family: $font-compact;
+          font-weight: 600;
+          color: $accent-03;
+          font-size: rem(19);
+          letter-spacing: rem(0.76);
+        }
+
+        span {
+          flex: 1;
+          font-weight: 300;
+          color: $white;
+          font-size: rem(19);
+          letter-spacing: rem(0.76);
+        }
+      }
+    }
+
+    .scaffold {
+      .btn-scaffold {
+        border: rem(2) solid $accent-10;
+        border-radius: rem(200);
+        padding: rem(8) rem(18);
+        @include flex-center;
+        gap: rem(4);
+        @include transition;
+
+        &:hover {
+          background: $accent-10;
+
+          span, i {
+            color: $white;
+          }
+        }
+
+        span {
+          display: block;
+          font-size: rem(19);
+          color: $accent-10;
+          font-family: $font-compact;
+          text-transform: lowercase;
+          font-weight: 600;
+          @include transition;
+        }
+
+        i {
+          font-size: rem(16);
+          color: $accent-10;
+          @include transition;
+        }
+      }
+    }
+  }
+
+  @include responsive('tablet') {
+    @include paddingResponsive;
+    .container {
+      .title-section {
+        margin-bottom: rem(56);
+      }
+
+      .all-ficha-tecnica {
+        max-height: rem(160);
+
+        .item-ficha {
+          padding-inline: rem(90);
+        }
+      }
+    }
+  }
+
+  @include responsive('mobile') {
+    .container {
+      .all-ficha-tecnica {
+        max-width: 100%;
+        max-height: rem(160);
+
+        .item-ficha {
+          padding-inline: rem(30);
+          gap: rem(20);
+
+          h4 {
+            font-size: rem(16);
+            width: 30%;
+          }
+
+          span {
+            font-size: rem(16);
+          }
+        }
+      }
+    }
+  }
+}

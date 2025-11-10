@@ -1,0 +1,51 @@
+@use 'mixins' as *;
+@use 'functions' as *;
+
+:root {
+  --accent-01: #022b23;
+  --accent-02: #34554f;
+  --accent-03: #95a358;
+  --accent-04: #fff7ed;
+  --accent-05: #feead3;
+  --accent-06: #9f786a;
+  --accent-07: #763e2a;
+  --accent-08: #809591;
+  --accent-09: #575756;
+  --accent-10: #845140;
+  --accent-11: #663020;
+  --accent-12: #4e6b65;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  --header-height: 7.5rem;
+  --line-shorten: 100%;
+  --line-normal: 120%;
+  --line-longest: 150%;
+}
+
+$accent-01: #022b23;
+$accent-02: #34554f;
+$accent-03: #95a358;
+$accent-04: #fff7ed;
+$accent-05: #feead3;
+$accent-06: #9f786a;
+$accent-07: #763e2a;
+$accent-08: #809591;
+$accent-09: #575756;
+$accent-10: #845140;
+$accent-11: #663020;
+$accent-12: #4e6b65;
+$white: #fff;
+$black: #000;
+$header-height: var(--header-height);
+$font-primary: "field-gothic", sans-serif;
+$font-condensed: "field-gothic-condensed", sans-serif;
+$font-compact: "field-gothic-compact", sans-serif;
+$font-wide: "field-gothic-wide", sans-serif;
+$font-xwide: "field-gothic-xwide", sans-serif;
+$font-secondary: "salamat", sans-serif;
+;
+
+$tracking-widest: rem(3.8);
+$tracking-default: rem(0.3);

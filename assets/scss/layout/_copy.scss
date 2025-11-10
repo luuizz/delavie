@@ -1,0 +1,57 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+.copy {
+  background-color: #021e19;
+  padding-block: rem(20);
+
+  .container {
+    @include flex-total-end;
+    gap: rem(8);
+
+    .right {
+      @include flex-center;
+      gap: rem(12);
+
+      .logo-copy {
+        width: 100%;
+        max-width: rem(112);
+      }
+
+      .texto-developer {
+        font-family: $font-wide;
+        font-weight: 300;
+        color: $accent-03;
+        text-align: end;
+        font-size: rem(14);
+        line-height: 140%;
+      }
+    }
+
+
+  }
+
+  @include responsive('tablet-small') {
+    padding-block: rem(10);
+    .container {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  @include responsive('mobile') {
+    .container {
+      justify-content: center;
+
+      .main {
+        flex-direction: column;
+      }
+
+      .texto-developer {
+        text-align: center;
+      }
+    }
+  }
+}
