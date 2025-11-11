@@ -14,14 +14,14 @@ $dados = [
 ?>
 
 <section class="s-ficha" id="ficha-tecnica">
-    <div class="container">
-        <div class="title-section bg-dark" data-aos="fade-up">
+    <div class="container" data-aos="fade-up">
+        <div class="title-section bg-dark">
             <h2>
                 ficha <span>tecnica</span>
             </h2>
         </div>
 
-        <div class="all-ficha-tecnica" data-aos="fade-up">
+        <div class="all-ficha-tecnica">
             <?php foreach ($dados as $item) { ?>
                 <div class="item-ficha">
                     <h4><?= $item['tipo'] ?></h4>
